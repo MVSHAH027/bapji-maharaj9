@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bapji Maharaj Quiz</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Gujarati:wght@400;700&family=Noto+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans', 'Noto Sans Gujarati', sans-serif;
+        }
+        .correct {
+            background-color: #dcfce7 !important; /* Green 100 */
+            color: #166534 !important; /* Green 800 */
+            border-color: #22c55e !important; /* Green 500 */
+        }
+        .incorrect {
+            background-color: #fee2e2 !important; /* Red 100 */
+            color: #991b1b !important; /* Red 800 */
+            border-color: #ef4444 !important; /* Red 500 */
+        }
+        .explanation {
+            display: none;
+            background-color: #f3f4f6; /* Gray 100 */
+            border-left: 4px solid #6b7280; /* Gray 500 */
+        }
+        .btn-lang.active {
+            background-color: #4f46e5; /* Indigo 600 */
+            color: white;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <div class="container mx-auto p-4 max-w-2xl">
+        
+        <!-- Header -->
+        <header class="text-center mb-6">
+            <h1 id="quiz-title" class="text-3xl font-bold text-indigo-700 mb-2">બાપજી મહારાજ: પ્રેરક જીવનગાથા</h1>
+            <p id="quiz-subtitle" class="text-gray-600">તમારા જ્ઞાનને ચકાસો</p>
+        </header>
+
+        <!-- Language Selector -->
+        <div class="flex justify-center space-x-2 mb-8 bg-gray-200 p-2 rounded-lg shadow-inner">
+            <button onclick="changeLanguage('gu')" id="lang-gu" class="btn-lang w-full py-2 px-4 rounded-md transition-colors duration-300 ease-in-out hover:bg-indigo-200">ગુજરાતી</button>
+            <button onclick="changeLanguage('hi')" id="lang-hi" class="btn-lang w-full py-2 px-4 rounded-md transition-colors duration-300 ease-in-out hover:bg-indigo-200">हिन्दी</button>
+            <button onclick="changeLanguage('en')" id="lang-en" class="btn-lang w-full py-2 px-4 rounded-md transition-colors duration-300 ease-in-out hover:bg-indigo-200">English</button>
+        </div>
+
+        <!-- Quiz Container -->
+        <div id="quiz-container" class="space-y-6">
+            <!-- Questions will be dynamically inserted here -->
+        </div>
+
+        <!-- Footer -->
+        <footer class="text-center mt-10 text-gray-500 text-sm">
+            <p>Manish V Shah</p>
+            <p>WhatsApp: 94299 26447 (Vadodara)</p>
+        </footer>
+
+    </div>
+
+    <script>
+        // --- DATA ---
+        const quizData = [
+            // Qualities of Bapji Maharaj
+            {
+                category: 'quality',
+                question: {
+                    gu: 'સુરતની જૈન શાળાનું નામ બાપજી મહારાજના નામ પર કેમ ન રાખવામાં આવ્યું?',
+                    hi: 'सूरत के जैन स्कूल का नाम बापजी महाराज के नाम पर क्यों नहीं रखा गया?',
+                    en: 'Why was the Jain school in Surat not named after Bapji Maharaj?'
+                },
+                options: [
+                    { gu: 'તેમણે પોતાના ગુરુના ગુરુને સન્માન આપવા વિનંતી કરી.', hi: 'उन्होंने अपने गुरु के गुरु को सम्मान देने का अनुरोध किया।', en: 'He requested to honor his Guru\'s Guru instead.' },
+                    { gu: 'સંઘે બીજા નામ પર નિર્ણય કર્યો.', hi: 'संघ ने दूसरे नाम पर फैसला किया।', en: 'The Sangh decided on another name.' },
+                    { gu: 'તેમને પદવીમાં રસ નહોતો.', hi: 'उन्हें उपाधियों में कोई दिलचस्पी नहीं थी।', en: 'He was not interested in titles.' }
+                ],
+                correct: 0,
+                explanation: {
+                    gu: 'આ તેમની નિઃસ્પૃહતા અને ગુરુ પ્રત્યેની ભક્તિ દર્શાવે છે. તેમણે શાળાનું નામ પૂજ્ય રત્નસાગરજી મહારાજના નામે રાખવા આગ્રહ કર્યો.',
+                    hi: 'यह उनकी निस्पृहता और गुरु के प्रति भक्ति को दर्शाता है। उन्होंने स्कूल का नाम पूज्य रत्नसागरजी महाराज के नाम पर रखने का आग्रह किया।',
+                    en: 'This shows his selflessness (Nihspruhta) and devotion to his Guru. He insisted on naming the school after Pujya Ratnasagarji Maharaj.'
+                }
+            },
+            {
+                category: 'quality',
+                question: {
+                    gu: 'લોકો બાપજી મહારાજને કયા હુલામણા નામથી બોલાવતા, જે તેમના પિતાતુલ્ય પ્રેમને દર્શાવે છે?',
+                    hi: 'लोग बापजी महाराज को किस उपनाम से बुलाते थे, जो उनके पिता समान प्रेम को दर्शाता है?',
+                    en: 'By what affectionate name did people call Bapji Maharaj, which shows his fatherly love?'
+                },
+                options: [
+                    { gu: 'બાપજી મહારાજ', hi: 'बापजी महाराज', en: 'Bapji Maharaj' },
+                    { gu: 'સિદ્ધિસૂરીશ્વરજી', hi: 'सिद्धिसूरीश्वरजी', en: 'Siddhisurishwarji' },
+                    { gu: 'ચુનીલાલ', hi: 'चुनीलाल', en: 'Chunilal' }
+                ],
+                correct: 0,
+                explanation: {
+                    gu: 'તેમનું વાત્સલ્ય અને કરુણા એટલા અપાર હતા કે દરેકને તેઓ પોતાના પિતા જેવા લાગતા, તેથી સૌ તેમને પ્રેમથી "બાપજી મહારાજ" કહેતા.',
+                    hi: 'उनका वात्सल्य और करुणा इतनी अपार थी कि हर कोई उन्हें अपने पिता जैसा मानता था, इसलिए सब उन्हें प्यार से "बापजी महाराज" कहते थे।',
+                    en: 'His affection (Vatsalya) and compassion were so immense that everyone saw him as a father figure, so they lovingly called him "Bapji Maharaj".'
+                }
+            },
+            {
+                category: 'quality',
+                question: {
+                    gu: '૭૨ વર્ષની ઉંમરે તેમણે એવું શું કર્યું જે તેમનો જ્ઞાન પ્રત્યેનો પ્રેમ દર્શાવે છે?',
+                    hi: '७२ वर्ष की आयु में उन्होंने ऐसा क्या किया जो उनके ज्ञान के प्रति प्रेम को दर्शाता है?',
+                    en: 'What did he do at the age of 72 that showed his love for knowledge?'
+                },
+                options: [
+                    { gu: 'તેમણે અનેક શાસ્ત્રો લખાવ્યા.', hi: 'उन्होंने कई शास्त्र लिखवाए।', en: 'He got many scriptures written.' },
+                    { gu: 'તેઓ દરરોજ ૯ કિ.મી. ચાલીને ભણવા જતા.', hi: 'वे प्रतिदिन ९ कि.मी. पैदल चलकर पढ़ने जाते थे।', en: 'He walked 9 km daily to study.' },
+                    { gu: 'તેમણે પ્રવચનો આપવાનું શરૂ કર્યું.', hi: 'उन्होंने प्रवचन देना शुरू किया।', en: 'He started giving sermons.' }
+                ],
+                correct: 1,
+                explanation: {
+                    gu: '૭૨ વર્ષની ઉંમરે પણ, તેઓ જ્ઞાન મેળવવા માટે દરરોજ વડોદરામાં ૯ કિલોમીટર ચાલીને પંડિતજી પાસે ન્યાય અને દર્શનશાસ્ત્ર ભણવા જતા.',
+                    hi: '७२ वर्ष की आयु में भी, वे ज्ञान प्राप्त करने के लिए प्रतिदिन ९ किलोमीटर पैदल चलकर वडोदरा में एक पंडितजी से न्याय और दर्शनशास्त्र का अध्ययन करने जाते थे।',
+                    en: 'Even at the age of 72, he would walk 9 kilometers daily in Vadodara to study logic and philosophy from a Panditji, showing his immense love for knowledge.'
+                }
+            },
+            {
+                category: 'quality',
+                question: {
+                    gu: 'જીવનના અંતિમ ૩૩ વર્ષ સુધી તેમણે કઈ કઠોર તપસ્યા કરી?',
+                    hi: 'जीवन के अंतिम ३३ वर्षों तक उन्होंने कौन-सी कठोर तपस्या की?',
+                    en: 'What rigorous penance did he perform for the last 33 years of his life?'
+                },
+                options: [
+                    { gu: 'સળંગ ઉપવાસ', hi: 'लगातार उपवास', en: 'Continuous fasting' },
+                    { gu: 'સળંગ વર્ષીતપ', hi: 'लगातार वर्षी तप', en: 'Continuous Varshitap' },
+                    { gu: 'મૌન વ્રત', hi: 'मौन व्रत', en: 'Vow of silence' }
+                ],
+                correct: 1,
+                explanation: {
+                    gu: 'તેમણે જીવનના અંતિમ ૩૩ વર્ષ સુધી સળંગ વર્ષીતપ (એક દિવસ ઉપવાસ અને એક દિવસ ભોજન) ની કઠોર આરાધના કરી, જે તેમની અજોડ તપ શક્તિ દર્શાવે છે.',
+                    hi: 'उन्होंने अपने जीवन के अंतिम ३३ वर्षों तक लगातार वर्षी तप (एक दिन उपवास और एक दिन भोजन) की कठोर आराधना की, जो उनकी अद्वितीय तपस्या शक्ति को दर्शाता है।',
+                    en: 'He performed the rigorous penance of continuous Varshitap (fasting one day and eating the next) for the last 33 years of his life, showing his incredible power of austerity.'
+                }
+            },
+            {
+                category: 'quality',
+                question: {
+                    gu: 'આંખોની રોશની ગુમાવ્યા પછી તેમની પ્રતિક્રિયા શું હતી?',
+                    hi: 'आंखों की रोशनी खोने के बाद उनकी क्या प्रतिक्रिया थी?',
+                    en: 'What was his reaction after losing his eyesight?'
+                },
+                options: [
+                    { gu: 'તેઓ ખૂબ દુઃખી થયા.', hi: 'वे बहुत दुखी हुए।', en: 'He became very sad.' },
+                    { gu: 'તેમણે મદદ માટે બીજા પર આધાર રાખ્યો.', hi: 'उन्होंने मदद के लिए दूसरों पर निर्भर रहना शुरू कर दिया।', en: 'He started depending on others for help.' },
+                    { gu: 'તેઓ સહેજ પણ વિચલિત થયા વિના પોતાના નિત્યક્રમમાં પ્રવૃત્ત રહ્યા.', hi: 'वे जरा भी विचलित हुए बिना अपनी दिनचर्या में लगे रहे।', en: 'He remained engaged in his daily routine without being disturbed at all.' }
+                ],
+                correct: 2,
+                explanation: {
+                    gu: 'આંખોની રોશની ગુમાવ્યા પછી પણ તેઓ પ્રજ્ઞાચક્ષુ બનીને સહજતાથી પોતાના કાર્યો કરતા રહ્યા. આ તેમનો સમભાવ ગુણ દર્શાવે છે.',
+                    hi: 'आंखों की रोशनी खोने के बाद भी, वे प्रज्ञाचक्षु बनकर सहजता से अपने काम करते रहे। यह उनके समभाव गुण को दर्शाता है।',
+                    en: 'Even after losing his eyesight, he became Pragnachakshu (one whose eyes are wisdom) and continued his routine with ease. This shows his quality of equanimity (Sambhav).'
+                }
+            },
+            // What we can learn
+            {
+                category: 'lesson',
+                question: {
+                    gu: '૫ વર્ષની ઉંમરે ગુરુ સાથે વિહાર કરવા જવાનો પ્રસંગ આપણને શું શીખવે છે?',
+                    hi: '५ वर्ष की आयु में गुरु के साथ विहार करने का प्रसंग हमें क्या सिखाता है?',
+                    en: 'What does the incident of going for Vihar with his Guru at the age of 5 teach us?'
+                },
+                options: [
+                    { gu: 'બાળકોએ ઘરે રહેવું જોઈએ.', hi: 'बच्चों को घर पर रहना चाहिए।', en: 'Children should stay at home.' },
+                    { gu: 'ઉચ્ચ ધ્યેય માટે દ્રઢ નિશ્ચય રાખવો.', hi: 'एक उच्च लक्ष्य के लिए दृढ़ संकल्प रखना।', en: 'To have a firm determination for a higher goal.' },
+                    { gu: 'માતા-પિતાની આજ્ઞા માનવી.', hi: 'माता-पिता की आज्ञा का पालन करना।', en: 'To obey one\'s parents.' }
+                ],
+                correct: 1,
+                explanation: {
+                    gu: 'આટલી નાની ઉંમરે ઘર છોડીને ગુરુ સાથે જવાનો તેમનો નિર્ણય ધર્મ અને સંયમ પ્રત્યેના તેમના અતૂટ અને દ્રઢ નિશ્ચયને દર્શાવે છે.',
+                    hi: 'इतनी कम उम्र में घर छोड़कर गुरु के साथ जाने का उनका निर्णय धर्म और संयम के प्रति उनके अटूट और दृढ़ संकल्प को दर्शाता है।',
+                    en: 'His decision to leave home at such a young age to be with his Guru shows his unwavering and firm determination towards religion and restraint.'
+                }
+            },
+            {
+                category: 'lesson',
+                question: {
+                    gu: '૭૨ વર્ષની ઉંમરે અભ્યાસ કરવા જવાની ઘટનામાંથી કયો બોધ મળે છે?',
+                    hi: '७२ वर्ष की आयु में अध्ययन करने जाने की घटना से क्या सीख मिलती है?',
+                    en: 'What lesson can be learned from the incident of him going to study at the age of 72?'
+                },
+                options: [
+                    { gu: 'વૃદ્ધાવસ્થામાં આરામ કરવો જોઈએ.', hi: 'बुढ़ापे में आराम करना चाहिए।', en: 'One should rest in old age.' },
+                    { gu: 'શીખવા માટે કોઈ ઉંમરની મર્યાદા હોતી નથી.', hi: 'सीखने की कोई उम्र नहीं होती।', en: 'There is no age limit for learning.' },
+                    { gu: 'જ્ઞાન ફક્ત યુવાનીમાં જ મેળવી શકાય છે.', hi: 'ज्ञान केवल युवावस्था में ही प्राप्त किया जा सकता है।', en: 'Knowledge can only be acquired in youth.' }
+                ],
+                correct: 1,
+                explanation: {
+                    gu: 'આ ઘટના આપણને પ્રેરણા આપે છે કે જ્ઞાન મેળવવાની કોઈ ઉંમર હોતી નથી અને આપણે જીવનભર વિદ્યાર્થી બનીને શીખતા રહેવું જોઈએ.',
+                    hi: 'यह घटना हमें प्रेरित करती है कि ज्ञान प्राप्त करने की कोई उम्र नहीं होती है और हमें जीवन भर छात्र बनकर सीखते रहना चाहिए।',
+                    en: 'This incident inspires us that there is no age for acquiring knowledge and we should keep learning throughout our lives by being a student.'
+                }
+            },
+            {
+                category: 'lesson',
+                question: {
+                    gu: 'વીંછીના ડંખ સહન કરતી વખતે ધ્યાનમાં અડગ રહેવાની ઘટના શું શીખવે છે?',
+                    hi: 'बिच्छू के डंक को सहते हुए ध्यान में दृढ़ रहने की घटना क्या सिखाती है?',
+                    en: 'What does the incident of remaining firm in meditation while enduring scorpion stings teach us?'
+                },
+                options: [
+                    { gu: 'પીડાથી બચવા માટે ભાગી જવું.', hi: 'दर्द से बचने के लिए भाग जाना।', en: 'To run away to avoid pain.' },
+                    { gu: 'દુઃખ અને પીડામાં પણ સમભાવ અને શાંતિ જાળવવી.', hi: 'दुख और दर्द में भी समभाव और शांति बनाए रखना।', en: 'To maintain equanimity and peace even in suffering and pain.' },
+                    { gu: 'ધ્યાન ફક્ત શાંત જગ્યાએ જ કરવું જોઈએ.', hi: 'ध्यान केवल शांत स्थान पर ही करना चाहिए।', en: 'Meditation should only be done in a quiet place.' }
+                ],
+                correct: 1,
+                explanation: {
+                    gu: 'ભયંકર પીડા હોવા છતાં, તેઓ ધ્યાનમાં અડગ રહ્યા. આ આપણને શીખવે છે કે શારીરિક કષ્ટ વખતે પણ મનને સ્થિર અને શાંત રાખી શકાય છે.',
+                    hi: 'भयंकर पीड़ा के बावजूद, वे ध्यान में दृढ़ रहे। यह हमें सिखाता है कि शारीरिक कष्ट के दौरान भी मन को स्थिर और शांत रखा जा सकता है।',
+                    en: 'Despite the terrible pain, he remained firm in his meditation. This teaches us that the mind can be kept stable and calm even during physical suffering.'
+                }
+            },
+            {
+                category: 'lesson',
+                question: {
+                    gu: 'પોતાના ગુરુના આદેશથી સુરત જવાની ઘટના આપણને શું શીખવે છે?',
+                    hi: 'अपने गुरु के आदेश पर सूरत जाने की घटना हमें क्या सिखाती है?',
+                    en: 'What does the incident of going to Surat on his Guru\'s command teach us?'
+                },
+                options: [
+                    { gu: 'હંમેશા પોતાની મરજી મુજબ કરવું.', hi: 'हमेशा अपनी मर्जी के अनुसार कार्य करना।', en: 'To always act according to one\'s own will.' },
+                    { gu: 'ગુરુની આજ્ઞાનું પાલનનું મહત્વ.', hi: 'गुरु की आज्ञा के पालन का महत्व।', en: 'The importance of obeying the Guru\'s command.' },
+                    { gu: 'નવા શહેરોની મુલાકાત લેવી.', hi: 'नए शहरों का दौरा करना।', en: 'To visit new cities.' }
+                ],
+                correct: 1,
+                explanation: {
+                    gu: 'પોતાના દીક્ષાગુરુથી અલગ થવાનું દુઃખ હોવા છતાં, તેમણે ગુરુની આજ્ઞાને શિરોધાર્ય કરી, જે સાચી ગુરુ ભક્તિનું ઉત્તમ ઉદાહરણ છે.',
+                    hi: 'अपने दीक्षा गुरु से अलग होने का दुख होने के बावजूद, उन्होंने गुरु की आज्ञा को शिरोधार्य किया, जो सच्ची गुरु भक्ति का एक उत्कृष्ट उदाहरण है।',
+                    en: 'Despite the pain of separating from his Diksha Guru, he obeyed the command, which is an excellent example of true Guru Bhakti (devotion to the Guru).'
+                }
+            },
+            {
+                category: 'lesson',
+                question: {
+                    gu: 'જાતે જ દીક્ષા લેવાનું સાહસિક પગલું આપણને શું શીખવે છે?',
+                    hi: 'स्वयं दीक्षा लेने का साहसिक कदम हमें क्या सिखाता है?',
+                    en: 'What does the bold step of taking Diksha by himself teach us?'
+                },
+                options: [
+                    { gu: 'પરિવારની વિરુદ્ધ જવું.', hi: 'परिवार के खिलाफ जाना।', en: 'To go against the family.' },
+                    { gu: 'આધ્યાત્મિક લક્ષ્યો માટે હિંમતભર્યા પગલાં લેવા.', hi: 'आध्यात्मिक लक्ष्यों के लिए साहसिक कदम उठाना।', en: 'To take courageous steps for spiritual goals.' },
+                    { gu: 'હંમેશા બીજાની મંજૂરીની રાહ જોવી.', hi: 'हमेशा दूसरों की अनुमति की प्रतीक्षा करना।', en: 'To always wait for others\' approval.' }
+                ],
+                correct: 1,
+                explanation: {
+                    gu: 'જ્યારે પરિવાર સંમત ન હતો, ત્યારે તેમણે જાતે જ મુંડન કરાવીને સાધુવેશ ધારણ કર્યો. આ દર્શાવે છે કે સાચા ધ્યેય માટે ક્યારેક કઠોર અને હિંમતભર્યા નિર્ણયો લેવા પડે છે.',
+                    hi: 'जब परिवार सहमत नहीं था, तो उन्होंने स्वयं मुंडन करवाकर साधु वेश धारण कर लिया। यह दर्शाता है कि सच्चे लक्ष्य के लिए कभी-कभी कठोर और साहसी निर्णय लेने पड़ते हैं।',
+                    en: 'When his family did not agree, he tonsured his head himself and wore the robes of a monk. This shows that for a true goal, one sometimes has to make tough and courageous decisions.'
+                }
+            },
+            // Difficult Moments
+            {
+                category: 'difficulty',
+                question: {
+                    gu: 'જ્યારે શિવલાલે જાતે જ સાધુવેશ ધારણ કર્યો, ત્યારે તેમના પરિવારે શું કર્યું?',
+                    hi: 'जब शिवलाल ने स्वयं साधु वेश धारण किया, तो उनके परिवार ने क्या किया?',
+                    en: 'When Shivalal wore the monk\'s robes himself, what did his family do?'
+                },
+                options: [
+                    { gu: 'તેમણે ઉજવણી કરી.', hi: 'उन्होंने उत्सव मनाया।', en: 'They celebrated.' },
+                    { gu: 'તેમને જબરદસ્તીથી ઘરે લઈ જઈને એક ઓરડામાં પૂરી દીધા.', hi: 'उन्हें जबरदस्ती घर ले जाकर एक कमरे में बंद कर दिया।', en: 'They forcibly took him home and locked him in a room.' },
+                    { gu: 'તેમણે તરત જ દીક્ષાની પરવાનગી આપી.', hi: 'उन्होंने तुरंत दीक्षा की अनुमति दे दी।', en: 'They immediately gave permission for Diksha.' }
+                ],
+                correct: 1,
+                explanation: {
+                    gu: 'તેમનો પરિવાર ખૂબ ગુસ્સે થયો અને તેમને સંસારી કપડાં પહેરવા દબાણ કરવા માટે એક ઓરડામાં પૂરી દીધા. આ તેમના સંયમ માર્ગનો એક મોટો સંઘર્ષ હતો.',
+                    hi: 'उनका परिवार बहुत क्रोधित हुआ और उन्हें सांसारिक कपड़े पहनाने के लिए मजबूर करने के लिए एक कमरे में बंद कर दिया। यह उनके संयम के मार्ग पर एक बड़ा संघर्ष था।',
+                    en: 'His family got very angry and locked him in a room to force him to wear worldly clothes. This was a major struggle on his path of restraint.'
+                }
+            },
+            {
+                category: 'difficulty',
+                question: {
+                    gu: '૯૦ વર્ષની ઉંમરે બાપજી મહારાજને કઈ શારીરિક તકલીફનો સામનો કરવો પડ્યો?',
+                    hi: '९० वर्ष की आयु में बापजी महाराज को किस शारीरिक समस्या का सामना करना पड़ा?',
+                    en: 'What physical challenge did Bapji Maharaj face at the age of 90?'
+                },
+                options: [
+                    { gu: 'તેઓ ચાલી શકતા ન હતા.', hi: 'वे चल नहीं सकते थे।', en: 'He could not walk.' },
+                    { gu: 'તેમણે સાંભળવાની શક્તિ ગુમાવી.', hi: 'उन्होंने अपनी सुनने की शक्ति खो दी।', en: 'He lost his hearing ability.' },
+                    { gu: 'તેમણે આંખોની રોશની ગુમાવી.', hi: 'उन्होंने अपनी आँखों की रोशनी खो दी।', en: 'He lost his eyesight.' }
+                ],
+                correct: 2,
+                explanation: {
+                    gu: 'અમદાવાદમાં ૫૦૦ જિનબિંબોની અંજનશલાકા કરતી વખતે, પરમાત્માના નયનોમાંથી નીકળેલા દિવ્ય કિરણોને કારણે તેમની આંખોની રોશની જતી રહી અને તેઓ પ્રજ્ઞાચક્ષુ બન્યા.',
+                    hi: 'अहमदाबाद में ५०० जिनबिंबों की अंजनशलाका करते समय, परमात्मा के नयनों से निकली दिव्य किरणों के कारण उनकी आँखों की रोशनी चली गई और वे प्रज्ञाचक्षु बन गए।',
+                    en: 'During the Anjanshalaka of 500 Jin-idols in Ahmedabad, the divine rays from the eyes of the idols caused him to lose his eyesight, and he became Pragnachakshu.'
+                }
+            },
+            {
+                category: 'difficulty',
+                question: {
+                    gu: 'વિદ્યાશાળાના ભોંયરામાં જાપ કરતી વખતે કઈ પીડાદાયક ઘટના બની?',
+                    hi: 'विद्याशाला के तहखाने में जाप करते समय कौन सी दर्दनाक घटना घटी?',
+                    en: 'What painful incident happened while he was chanting in the basement of the Vidyashala?'
+                },
+                options: [
+                    { gu: 'એક સાપ આવ્યો.', hi: 'एक साँप आया।', en: 'A snake appeared.' },
+                    { gu: 'એક વીંછીએ તેમના હૃદય પર અનેક ડંખ માર્યા.', hi: 'एक बिच्छू ने उनके हृदय पर कई डंक मारे।', en: 'A scorpion stung him multiple times on his heart.' },
+                    { gu: 'છત તૂટી પડી.', hi: 'छत गिर गई।', en: 'The ceiling collapsed.' }
+                ],
+                correct: 1,
+                explanation: {
+                    gu: 'એકાંતમાં ધ્યાન કરતી વખતે, એક વીંછીએ તેમના પર હુમલો કર્યો, પરંતુ ભયંકર પીડા છતાં તેઓ ધ્યાનમાં અડગ રહ્યા. આ એક ઉપસર્ગ (પરીક્ષા) હતો.',
+                    hi: 'एकांत में ध्यान करते समय, एक बिच्छू ने उन पर हमला किया, लेकिन भयंकर दर्द के बावजूद वे ध्यान में दृढ़ रहे। यह एक उपसर्ग (परीक्षा) था।',
+                    en: 'While meditating in solitude, a scorpion attacked him, but despite the terrible pain, he remained firm in his meditation. This was considered an Upsarg (a trial or affliction).'
+                }
+            },
+            {
+                category: 'difficulty',
+                question: {
+                    gu: 'દીક્ષાના માત્ર ૧૬ મહિના પછી તેમને કયા મોટા આઘાતનો સામનો કરવો પડ્યો?',
+                    hi: 'दीक्षा के केवल १६ महीने बाद उन्हें किस बड़े आघात का सामना करना पड़ा?',
+                    en: 'What major shock did he have to face just 16 months after his Diksha?'
+                },
+                options: [
+                    { gu: 'તેઓ બીમાર પડ્યા.', hi: 'वे बीमार पड़ गए।', en: 'He fell ill.' },
+                    { gu: 'તેમના દીક્ષાગુરુનો કાળધર્મ થયો.', hi: 'उनके दीक्षागुरु का कालधर्म हो गया।', en: 'His Diksha Guru passed away.' },
+                    { gu: 'તેમને સંઘમાંથી કાઢી મૂકવામાં આવ્યા.', hi: 'उन्हें संघ से निकाल दिया गया।', en: 'He was expelled from the Sangh.' }
+                ],
+                correct: 1,
+                explanation: {
+                    gu: 'દીક્ષાના માત્ર ૧૬ મહિનામાં જ તેમના દીક્ષાગુરુ, પંન્યાસ શ્રી મણિવિજયજી મહારાજનો કાળધર્મ થયો, જે તેમના માટે એક મોટો આઘાત હતો છતાં તેઓ સાધનામાં અડગ રહ્યા.',
+                    hi: 'दीक्षा के केवल १६ महीने बाद ही उनके दीक्षागुरु, पन्यास श्री मणिविजयजी महाराज का कालधर्म हो गया, जो उनके लिए एक बड़ा आघात था, फिर भी वे साधना में दृढ़ रहे।',
+                    en: 'Just 16 months into his monastic life, his Diksha Guru, Panyas Shri Manivijayji Maharaj, passed away. It was a great shock, yet he remained steadfast in his spiritual practices.'
+                }
+            },
+            {
+                category: 'difficulty',
+                question: {
+                    gu: 'પરિવારના દબાણને કારણે ૧૪ વર્ષની ઉંમરે શિવલાલને શું કરવું પડ્યું?',
+                    hi: 'परिवार के दबाव के कारण १४ वर्ष की आयु में शिवलाल को क्या करना पड़ा?',
+                    en: 'What did Shivalal have to do at the age of 14 due to family pressure?'
+                },
+                options: [
+                    { gu: 'શહેર છોડવું પડ્યું.', hi: 'शहर छोड़ना पड़ा।', en: 'He had to leave the city.' },
+                    { gu: 'વેપાર શરૂ કરવો પડ્યો.', hi: 'व्यापार शुरू करना पड़ा।', en: 'He had to start a business.' },
+                    { gu: 'લગ્ન કરવા પડ્યા.', hi: 'विवाह करना पड़ा।', en: 'He had to get married.' }
+                ],
+                correct: 2,
+                explanation: {
+                    gu: 'તેમનું મન સંસારમાં ન હોવા છતાં, માતા-પિતાના ખૂબ આગ્રહને કારણે તેમને ૧૪ વર્ષની ઉંમરે ચંદનબેન સાથે લગ્ન કરવા પડ્યા.',
+                    hi: 'भले ही उनका मन संसार में नहीं था, लेकिन माता-पिता के बहुत आग्रह के कारण उन्हें १४ साल की उम्र में चंदनबेन से शादी करनी पड़ी।',
+                    en: 'Although his mind was not in worldly affairs, due to immense pressure from his parents, he had to marry Chandanben at the age of 14.'
+                }
+            },
+            // More Questions to make up 30
+            {
+                category: 'quality',
+                question: {
+                    gu: 'કિનખાબનો વેપાર કરતી વખતે તેમની કઈ ગુણવત્તા જોવા મળી?',
+                    hi: 'किनखाब का व्यापार करते समय उनका कौन सा गुण देखने को मिला?',
+                    en: 'What quality of his was seen while he was trading Kinkhab (brocade)?'
+                },
+                options: [
+                    { gu: 'ખૂબ નફો કમાવવાની આવડત', hi: 'बहुत लाभ कमाने की क्षमता', en: 'Skill in making huge profits' },
+                    { gu: 'અસત્ય ન બોલવું અને વધુ પડતો નફો ન લેવો', hi: 'झूठ न बोलना और अत्यधिक लाभ न लेना', en: 'Not lying and not taking excessive profit' },
+                    { gu: 'વેપાર છોડી દેવાની ઈચ્છા', hi: 'व्यापार छोड़ने की इच्छा', en: 'The desire to quit the business' }
+                ],
+                correct: 1,
+                explanation: {
+                    gu: 'પરિવારના આગ્રહથી વેપાર કરવા છતાં, તેમણે હંમેશા નીતિમત્તા જાળવી રાખી. તેઓ ક્યારેય અસત્ય બોલતા નહીં અને વધુ પડતો નફો લેતા નહીં.',
+                    hi: 'परिवार के आग्रह पर व्यापार करने के बावजूद, उन्होंने हमेशा नैतिकता बनाए रखी। वे कभी झूठ नहीं बोलते थे और अत्यधिक लाभ नहीं लेते थे।',
+                    en: 'Despite doing business at his family\'s insistence, he always maintained his ethics. He would never lie or take excessive profits.'
+                }
+            },
+            {
+                category: 'quality',
+                question: {
+                    gu: 'બાપજી મહારાજનું દીક્ષા પછીનું નામ શું હતું?',
+                    hi: 'बापजी महाराज का दीक्षा के बाद का नाम क्या था?',
+                    en: 'What was Bapji Maharaj\'s name after his Diksha?'
+                },
+                options: [
+                    { gu: 'મુનિરાજ શ્રી સિદ્ધિવિજયજી', hi: 'मुनिराज श्री सिद्धिविजयजी', en: 'Muniraj Shri Siddhivijayji' },
+                    { gu: 'આચાર્ય શ્રી સિદ્ધિસૂરીશ્વરજી', hi: 'आचार्य श्री सिद्धिसूरीश्वरजी', en: 'Acharya Shri Siddhisurishwarji' },
+                    { gu: 'પંન્યાસ શ્રી મણિવિજયજી', hi: 'पन्यास श्री मणिविजयजी', en: 'Panyas Shri Manivijayji' }
+                ],
+                correct: 0,
+                explanation: {
+                    gu: 'સંવત ૧૯૩૪ માં દીક્ષા ગ્રહણ કર્યા પછી, તેમનું નામ "મુનિરાજ શ્રી સિદ્ધિવિજયજી મહારાજ" રાખવામાં આવ્યું.',
+                    hi: 'संवत १९३४ में दीक्षा ग्रहण करने के बाद, उनका नाम "मुनिराज श्री सिद्धिविजयजी महाराज" रखा गया।',
+                    en: 'After accepting Diksha in Samvat 1934, he was named "Muniraj Shri Siddhivijayji Maharaj".'
+                }
+            },
+            {
+                category: 'quality',
+                question: {
+                    gu: 'તેમણે કયા ગહન ગ્રંથો પર માત્ર બે વર્ષના દીક્ષા પર્યાયમાં પ્રવચન આપ્યું?',
+                    hi: 'उन्होंने किन गहन ग्रंथों पर केवल दो वर्ष के दीक्षा पर्याय में प्रवचन दिया?',
+                    en: 'On which profound scriptures did he give sermons within just two years of his Diksha?'
+                },
+                options: [
+                    { gu: 'ઉત્તરાધ્યયન સૂત્ર', hi: 'उत्तराध्ययन सूत्र', en: 'Uttaradhyayan Sutra' },
+                    { gu: 'ઉપમિતિભવ પ્રપંચા કથા અને વિશેષાવશ્યક ભાષ્ય', hi: 'उपमितिभव प्रपंचा कथा और विशेषावश्यक भाष्य', en: 'Upamitibhava Prapancha Katha and Visheshavashyak Bhashya' },
+                    { gu: 'કલ્પસૂત્ર', hi: 'कल्पसूत्र', en: 'Kalpasutra' }
+                ],
+                correct: 1,
+                explanation: {
+                    gu: 'આ તેમની અસાધારણ જ્ઞાન ક્ષમતા અને અભ્યાસ પ્રત્યેની લગન દર્શાવે છે કે આટલા ઓછા સમયમાં તેમણે આવા ગહન ગ્રંથો પર પ્રવચન કર્યું.',
+                    hi: 'यह उनकी असाधारण ज्ञान क्षमता और अध्ययन के प्रति लगन को दर्शाता है कि इतने कम समय में उन्होंने ऐसे गहन ग्रंथों पर प्रवचन दिया।',
+                    en: 'This shows his extraordinary knowledge capacity and dedication to study, that he gave sermons on such profound texts in such a short time.'
+                }
+            },
+             {
+                category: 'quality',
+                question: {
+                    gu: 'બાપજી મહારાજનો જન્મ કયા પવિત્ર દિવસે થયો હતો?',
+                    hi: 'बापजी महाराज का जन्म किस पवित्र दिन हुआ था?',
+                    en: 'On which holy day was Bapji Maharaj born?'
+                },
+                options: [
+                    { gu: 'દિવાળી', hi: 'दिवाली', en: 'Diwali' },
+                    { gu: 'રક્ષાબંધન', hi: 'रक्षाबंधन', en: 'Raksha Bandhan' },
+                    { gu: 'મહાવીર જયંતિ', hi: 'महावीर जयंती', en: 'Mahavir Jayanti' }
+                ],
+                correct: 1,
+                explanation: {
+                    gu: 'તેમનો જન્મ સંવત ૧૯૧૧ માં શ્રાવણ સુદ પૂનમ, એટલે કે રક્ષાબંધનના પવિત્ર દિવસે વળાદ ગામમાં થયો હતો.',
+                    hi: 'उनका जन्म संवत १९११ में श्रावण सुद पूनम, यानी रक्षाबंधन के पवित्र दिन, वलाद गाँव में हुआ था।',
+                    en: 'He was born in Samvat 1911 on Shravan Sud Poonam, the holy day of Raksha Bandhan, in Valad village.'
+                }
+            },
+            {
+                category: 'quality',
+                question: {
+                    gu: 'તેમનું બીજું પ્રિય કાર્ય શું હતું?',
+                    hi: 'उनका दूसरा पसंदीदा काम क्या था?',
+                    en: 'What was his other favorite task?'
+                },
+                options: [
+                    { gu: 'તીર્થયાત્રા કરવી', hi: 'तीर्थयात्रा करना', en: 'Going on pilgrimage' },
+                    { gu: 'શાસ્ત્રોનું લેખન કરાવીને જ્ઞાનભંડાર સમૃદ્ધ બનાવવો', hi: 'शास्त्रों का लेखन करवाकर ज्ञानभंडार को समृद्ध करना', en: 'Enriching the library of knowledge by getting scriptures written' },
+                    { gu: 'નવા ઉપાશ્રય બંધાવવા', hi: 'नए उपाश्रय बनवाना', en: 'Building new Upashrayas' }
+                ],
+                correct: 1,
+                explanation: {
+                    gu: 'અભ્યાસ ઉપરાંત, તેમને શાસ્ત્રોનું લેખન કરાવવું અને તેને શુદ્ધ કરીને જ્ઞાનભંડારને સમૃદ્ધ બનાવવામાં ખૂબ રસ હતો.',
+                    hi: 'अध्ययन के अलावा, उन्हें शास्त्रों का लेखन करवाने और उन्हें शुद्ध करके ज्ञानभंडार को समृद्ध करने में बहुत रुचि थी।',
+                    en: 'Besides studying, he was very interested in getting scriptures written, correcting them, and enriching the library of knowledge.'
+                }
+            },
+            {
+                category: 'lesson',
+                question: {
+                    gu: 'શત્રુંજય પર્વત પર લીધેલા કઠોર નિયમોમાંથી આપણને શું શીખવા મળે છે?',
+                    hi: 'शत्रुंजय पर्वत पर लिए गए कठोर नियमों से हमें क्या सीखने को मिलता है?',
+                    en: 'What do we learn from the strict vows he took on Shatrunjaya hill?'
+                },
+                options: [
+                    { gu: 'આધ્યાત્મિક ઉન્નતિ માટે આત્મ-સંયમ જરૂરી છે.', hi: 'आध्यात्मिक उन्नति के लिए आत्म-संयम आवश्यक है।', en: 'Self-control is necessary for spiritual progress.' },
+                    { gu: 'નિયમો ફક્ત સાધુઓ માટે હોય છે.', hi: 'नियम केवल साधुओं के लिए होते हैं।', en: 'Vows are only for monks.' },
+                    { gu: 'યાત્રા દરમિયાન નિયમો લેવા જોઈએ.', hi: 'यात्रा के दौरान नियम लेने चाहिए।', en: 'Vows should be taken during a pilgrimage.' }
+                ],
+                correct: 0,
+                explanation: {
+                    gu: 'જીવનભર એકાસણા, વેપારનો ત્યાગ જેવા કઠોર નિયમો લેવા એ દર્શાવે છે કે સાચી પ્રગતિ માટે કઠોર અનુશાસન અને સંયમ અપનાવવા પડે છે.',
+                    hi: 'जीवन भर एकासना, व्यापार का त्याग जैसे कठोर नियम लेना यह दर्शाता है कि सच्ची प्रगति के लिए कठोर अनुशासन और संयम अपनाना पड़ता है।',
+                    en: 'Taking strict vows like Ekasana (eating once a day) for life and renouncing business shows that one must adopt strict discipline and control for true progress.'
+                }
+            },
+            {
+                category: 'lesson',
+                question: {
+                    gu: 'બાપજી મહારાજના જીવનમાંથી સૌથી મોટો બોધ કયો મળે છે?',
+                    hi: 'बापजी महाराज के जीवन से सबसे बड़ी सीख क्या मिलती है?',
+                    en: 'What is the biggest lesson from Bapji Maharaj\'s life?'
+                },
+                options: [
+                    { gu: 'જો નિશ્ચય મક્કમ હોય તો કંઈ પણ શક્ય છે.', hi: 'यदि निश्चय दृढ़ हो तो कुछ भी संभव है।', en: 'Anything is possible if the determination is firm.' },
+                    { gu: 'ઘણું ભણવું જોઈએ.', hi: 'बहुत पढ़ना चाहिए।', en: 'One should study a lot.' },
+                    { gu: 'લાંબુ જીવન જીવવું જોઈએ.', hi: 'लंबा जीवन जीना चाहिए।', en: 'One should live a long life.' }
+                ],
+                correct: 0,
+                explanation: {
+                    gu: 'દીક્ષા માટે પરિવારનો વિરોધ, શારીરિક કષ્ટો અને અન્ય મુશ્કેલીઓ છતાં તેઓ પોતાના ધ્યેય પર અડગ રહ્યા. આ દ્રઢ નિશ્ચયની શક્તિ શીખવે છે.',
+                    hi: 'दीक्षा के लिए परिवार के विरोध, शारीरिक कष्टों और अन्य कठिनाइयों के बावजूद, वे अपने लक्ष्य पर दृढ़ रहे। यह दृढ़ संकल्प की शक्ति सिखाता है।',
+                    en: 'Despite family opposition for Diksha, physical hardships, and other difficulties, he remained firm in his goal. This teaches the power of strong determination.'
+                }
+            },
+            {
+                category: 'lesson',
+                question: {
+                    gu: 'સુરતમાં જૈન શાળાની સ્થાપના પાછળ તેમનો મુખ્ય હેતુ શું હતો?',
+                    hi: 'सूरत में जैन स्कूल की स्थापना के पीछे उनका मुख्य उद्देश्य क्या था?',
+                    en: 'What was his main purpose behind establishing the Jain school in Surat?'
+                },
+                options: [
+                    { gu: 'બાળકોને ફક્ત અંગ્રેજી શિક્ષણ આપવું.', hi: 'बच्चों को केवल अंग्रेजी शिक्षा देना।', en: 'To give only English education to children.' },
+                    { gu: 'વ્યવહારિક શિક્ષણ સાથે ધાર્મિક સંસ્કાર આપવા.', hi: 'व्यावहारिक शिक्षा के साथ-साथ धार्मिक संस्कार देना।', en: 'To impart religious values along with practical education.' },
+                    { gu: 'સુરતને પ્રખ્યાત બનાવવું.', hi: 'सूरत को प्रसिद्ध बनाना।', en: 'To make Surat famous.' }
+                ],
+                correct: 1,
+                explanation: {
+                    gu: 'તેઓ દૂરંદેશી હતા અને સમજતા હતા કે આવનારી પેઢીને ધર્મ સાથે જોડી રાખવા માટે વ્યવહારિક શિક્ષણની સાથે સંસ્કારોનું સિંચન કરવું અત્યંત જરૂરી છે.',
+                    hi: 'वे दूरदर्शी थे और समझते थे कि आने वाली पीढ़ी को धर्म से जोड़े रखने के लिए व्यावहारिक शिक्षा के साथ-साथ संस्कारों का सिंचन करना अत्यंत आवश्यक है।',
+                    en: 'He was a visionary and understood that to keep the future generations connected to religion, it was essential to instill values along with practical education.'
+                }
+            },
+            {
+                category: 'lesson',
+                question: {
+                    gu: 'તેમના જીવનમાંથી આપણને કરુણા વિશે શું શીખવા મળે છે?',
+                    hi: 'उनके जीवन से हमें करुणा के बारे में क्या सीखने को मिलता है?',
+                    en: 'What do we learn about compassion from his life?'
+                },
+                options: [
+                    { gu: 'ફક્ત મનુષ્યો પ્રત્યે દયા રાખવી.', hi: 'केवल मनुष्यों के प्रति दया रखना।', en: 'To be kind only to humans.' },
+                    { gu: 'દરેક જીવ પ્રત્યે પ્રેમ અને વાત્સલ્ય રાખવું.', hi: 'प्रत्येक जीव के प्रति प्रेम और वात्सल्य रखना।', en: 'To have love and affection for every living being.' },
+                    { gu: 'કરુણા ફક્ત સાધુઓનો ગુણ છે.', hi: 'करुणा केवल साधुओं का गुण है।', en: 'Compassion is a quality only for monks.' }
+                ],
+                correct: 1,
+                explanation: {
+                    gu: 'તેમને "બાપજી" નું હુલામણું નામ મળ્યું કારણ કે તેઓ દરેક જીવ પ્રત્યે અપાર કરુણા અને પિતાતુલ્ય પ્રેમ રાખતા હતા. આપણે પણ સૌની સાથે પ્રેમથી વર્તવું જોઈએ.',
+                    hi: 'उन्हें "बापजी" का उपनाम इसलिए मिला क्योंकि वे हर जीव के प्रति अपार करुणा और पिता समान प्रेम रखते थे। हमें भी सभी के साथ प्रेम से व्यवहार करना चाहिए।',
+                    en: 'He earned the nickname "Bapji" because he had immense compassion and fatherly love for every living being. We should also treat everyone with love.'
+                }
+            },
+            {
+                category: 'difficulty',
+                question: {
+                    gu: 'શિવલાલને પહેલીવાર ગુરુજી સાથે વિહારમાંથી પાછા કેમ આવવું પડ્યું?',
+                    hi: 'शिवलाल को पहली बार गुरुजी के साथ विहार से वापस क्यों आना पड़ा?',
+                    en: 'Why did Shivalal have to return from his first Vihar with his Guru?'
+                },
+                options: [
+                    { gu: 'તેઓ થાકી ગયા હતા.', hi: 'वे थक गए थे।', en: 'He was tired.' },
+                    { gu: 'તેમને ઘરની યાદ આવી.', hi: 'उन्हें घर की याद आ गई।', en: 'He missed his home.' },
+                    { gu: 'માતા-પિતાની વિનંતી પર ગુરુજીએ આજ્ઞા કરી.', hi: 'माता-पिता के अनुरोध पर गुरुजी ने आज्ञा दी।', en: 'His Guru commanded him to, at his parents\' request.' }
+                ],
+                correct: 2,
+                explanation: {
+                    gu: 'તેમના માતા-પિતાએ પત્ર લખીને હરખવિજયજી મહારાજને વિનંતી કરી, અને ગુરુની આજ્ઞા માનીને શિવલાલને ભારે હૈયે અમદાવાદ પાછા ફરવું પડ્યું.',
+                    hi: 'उनके माता-पिता ने एक पत्र लिखकर हरखविजयजी महाराज से अनुरोध किया, और गुरु की आज्ञा मानकर शिवलाल को भारी मन से अहमदाबाद लौटना पड़ा।',
+                    en: 'His parents wrote a letter requesting Harkhvijayji Maharaj, and obeying his Guru\'s command, Shivalal had to return to Ahmedabad with a heavy heart.'
+                }
+            },
+            {
+                category: 'difficulty',
+                question: {
+                    gu: 'ઓરડામાં પૂરી દીધા પછી, તેમણે પોતાનો નિશ્ચય બતાવવા શું કર્યું?',
+                    hi: 'कमरे में बंद किए जाने के बाद, उन्होंने अपना संकल्प दिखाने के लिए क्या किया?',
+                    en: 'After being locked in the room, what did he do to show his resolve?'
+                },
+                options: [
+                    { gu: 'તેમણે બૂમો પાડી.', hi: 'उन्होंने शोर मचाया।', en: 'He shouted.' },
+                    { gu: 'તેમણે ત્રણ દિવસ સુધી અન્ન-જળનો ત્યાગ કર્યો.', hi: 'उन्होंने तीन दिनों तक अन्न-जल का त्याग किया।', en: 'He gave up food and water for three days.' },
+                    { gu: 'તેમણે સંસારી કપડાં પહેરી લીધા.', hi: 'उन्होंने सांसारिक कपड़े पहन लिए।', en: 'He wore worldly clothes.' }
+                ],
+                correct: 1,
+                explanation: {
+                    gu: 'પરિવારના દબાણ સામે ઝૂકવાને બદલે, તેમણે ત્રણ દિવસની કઠોર તપસ્યા કરી, જેનાથી આખરે પરિવારજનોને ઝૂકવું પડ્યું.',
+                    hi: 'परिवार के दबाव के आगे झुकने के बजाय, उन्होंने तीन दिनों तक कठोर तपस्या की, जिससे अंततः परिवार को झुकना पड़ा।',
+                    en: 'Instead of yielding to family pressure, he undertook a rigorous penance for three days, which finally made his family yield.'
+                }
+            },
+            {
+                category: 'difficulty',
+                question: {
+                    gu: 'તેમણે કયો વેપાર કરવો પડ્યો જે તેમના સ્વભાવથી વિપરીત હતો?',
+                    hi: 'उन्हें कौन सा व्यापार करना पड़ा जो उनके स्वभाव के विपरीत था?',
+                    en: 'What business, which was contrary to his nature, did he have to do?'
+                },
+                options: [
+                    { gu: 'અનાજનો વેપાર', hi: 'अनाज का व्यापार', en: 'Grain trading' },
+                    { gu: 'ઝરીવાળા મોંઘા વસ્ત્રો (કિનખાબ)નો વેપાર', hi: 'जरी वाले महंगे वस्त्रों (किनखाब) का व्यापार', en: 'Trading expensive brocaded clothes (Kinkhab)' },
+                    { gu: 'હીરાનો વેપાર', hi: 'हीरों का व्यापार', en: 'Diamond trading' }
+                ],
+                correct: 1,
+                explanation: {
+                    gu: 'તેમનું મન વૈરાગ્યમાં હોવા છતાં, પરિવારના આગ્રહને કારણે તેમને કિનખાબનો વેપાર શરૂ કરવો પડ્યો, જે એક સાંસારિક પ્રવૃત્તિ હતી.',
+                    hi: 'भले ही उनका मन वैराग्य में था, परिवार के आग्रह के कारण उन्हें किनखाब का व्यापार शुरू करना पड़ा, जो एक सांसारिक गतिविधि थी।',
+                    en: 'Although his mind was inclined towards renunciation, he had to start a business of Kinkhab due to family pressure, which was a worldly activity.'
+                }
+            },
+            {
+                category: 'difficulty',
+                question: {
+                    gu: 'તેમની માતા, ઉજમબેનની શી ઈચ્છા હતી?',
+                    hi: 'उनकी माँ, उजमबेन की क्या इच्छा थी?',
+                    en: 'What was the wish of his mother, Ujamben?'
+                },
+                options: [
+                    { gu: 'તેઓ એક વેપારીને જન્મ આપે.', hi: 'वे एक व्यापारी को जन्म दें।', en: 'To give birth to a businessman.' },
+                    { gu: 'તેઓ એક શૂરવીર અને દાતા પુત્રને જન્મ આપે.', hi: 'वे एक शूरवीर और दाता पुत्र को जन्म दें।', en: 'To give birth to a brave and charitable son.' },
+                    { gu: 'તેઓ એક કલાકારને જન્મ આપે.', hi: 'वे एक कलाकार को जन्म दें।', en: 'To give birth to an artist.' }
+                ],
+                correct: 1,
+                explanation: {
+                    gu: 'છ સંતાનો પછી પણ, ઉજમબેનની ઈચ્છા હતી કે તેઓ એક એવા પુત્રને જન્મ આપે જે શૂરવીર અને દાતા હોય, અને ઈશ્વરે તેમની આ મનોકામના પૂર્ણ કરી.',
+                    hi: 'छह बच्चों के बाद भी, उजमबेन की इच्छा थी कि वे एक ऐसे बेटे को जन्म दें जो बहादुर और दानी हो, और भगवान ने उनकी यह मनोकामना पूरी की।',
+                    en: 'Even after six children, Ujamben wished to give birth to a son who was brave and a donor, and God fulfilled this wish.'
+                }
+            },
+            {
+                category: 'difficulty',
+                question: {
+                    gu: 'શિવલાલનું બાળપણનું લાડકું નામ શું હતું?',
+                    hi: 'शिवलाल का बचपन का प्यार का नाम क्या था?',
+                    en: 'What was Shivalal\'s childhood pet name?'
+                },
+                options: [
+                    { gu: 'શિવ', hi: 'शिव', en: 'Shiv' },
+                    { gu: 'લાલજી', hi: 'लालजी', en: 'Lalji' },
+                    { gu: 'ચુનીલાલ', hi: 'चुनीलाल', en: 'Chunilal' }
+                ],
+                correct: 2,
+                explanation: {
+                    gu: 'તેમનું સત્તાવાર નામ "શિવલાલ" રાખવામાં આવ્યું હતું, પરંતુ લાડમાં બધા તેમને "ચુનીલાલ" કહીને બોલાવતા હતા.',
+                    hi: 'उनका आधिकारिक नाम "शिवलाल" रखा गया था, लेकिन प्यार से सब उन्हें "चुनीलाल" कहकर बुलाते थे।',
+                    en: 'His official name was "Shivalal", but everyone affectionately called him "Chunilal".'
+                }
+            }
+        ];
+
+        // --- SCRIPT ---
+        let currentLanguage = 'gu';
+        const quizContainer = document.getElementById('quiz-container');
+        const langButtons = document.querySelectorAll('.btn-lang');
+        const titleElem = document.getElementById('quiz-title');
+        const subtitleElem = document.getElementById('quiz-subtitle');
+
+        const uiText = {
+            title: {
+                gu: 'બાપજી મહારાજ: પ્રેરક જીવનગાથા',
+                hi: 'बापजी महाराज: प्रेरक जीवनगाथा',
+                en: 'Bapji Maharaj: An Inspiring Life'
+            },
+            subtitle: {
+                gu: 'તમારા જ્ઞાનને ચકાસો',
+                hi: 'अपने ज्ञान का परीक्षण करें',
+                en: 'Test Your Knowledge'
+            },
+            explanation_heading: {
+                gu: 'સમજૂતી:',
+                hi: 'स्पष्टीकरण:',
+                en: 'Explanation:'
+            }
+        };
+        
+        // Function to shuffle array
+        function shuffle(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+        }
+
+        function renderQuiz() {
+            quizContainer.innerHTML = ''; // Clear previous questions
+            
+            // Update UI text
+            titleElem.textContent = uiText.title[currentLanguage];
+            subtitleElem.textContent = uiText.subtitle[currentLanguage];
+            langButtons.forEach(btn => btn.classList.remove('active'));
+            document.getElementById(`lang-${currentLanguage}`).classList.add('active');
+
+            shuffledData.forEach((q, index) => {
+                const questionCard = document.createElement('div');
+                questionCard.className = 'bg-white p-5 rounded-lg shadow-md border border-gray-200';
+                
+                const questionText = document.createElement('p');
+                questionText.className = 'text-lg font-semibold text-gray-800 mb-4';
+                questionText.textContent = `${index + 1}. ${q.question[currentLanguage]}`;
+                
+                const optionsContainer = document.createElement('div');
+                optionsContainer.className = 'space-y-3';
+                optionsContainer.id = `options-${index}`;
+
+                q.options.forEach((opt, optIndex) => {
+                    const optionButton = document.createElement('button');
+                    optionButton.className = 'w-full text-left p-3 bg-gray-100 rounded-md border-2 border-transparent hover:bg-indigo-100 hover:border-indigo-300 transition-all duration-200';
+                    optionButton.textContent = opt[currentLanguage];
+                    optionButton.onclick = () => checkAnswer(index, optIndex);
+                    optionsContainer.appendChild(optionButton);
+                });
+
+                const explanationBox = document.createElement('div');
+                explanationBox.id = `explanation-${index}`;
+                explanationBox.className = 'explanation mt-4 p-3 rounded-md';
+                explanationBox.innerHTML = `<strong class="font-bold">${uiText.explanation_heading[currentLanguage]}</strong> ${q.explanation[currentLanguage]}`;
+
+                questionCard.appendChild(questionText);
+                questionCard.appendChild(optionsContainer);
+                questionCard.appendChild(explanationBox);
+                quizContainer.appendChild(questionCard);
+            });
+        }
+
+        function checkAnswer(questionIndex, selectedOptionIndex) {
+            const question = shuffledData[questionIndex];
+            const optionsContainer = document.getElementById(`options-${questionIndex}`);
+            const buttons = optionsContainer.getElementsByTagName('button');
+            const explanationBox = document.getElementById(`explanation-${questionIndex}`);
+
+            // Disable all buttons for this question
+            for (let btn of buttons) {
+                btn.disabled = true;
+                btn.classList.remove('hover:bg-indigo-100', 'hover:border-indigo-300');
+            }
+
+            if (selectedOptionIndex === question.correct) {
+                buttons[selectedOptionIndex].classList.add('correct');
+            } else {
+                buttons[selectedOptionIndex].classList.add('incorrect');
+                buttons[question.correct].classList.add('correct');
+            }
+            
+            explanationBox.style.display = 'block';
+        }
+
+        function changeLanguage(lang) {
+            currentLanguage = lang;
+            renderQuiz();
+        }
+
+        // Initial Load
+        let shuffledData;
+        window.onload = () => {
+            shuffledData = [...quizData]; // Create a mutable copy
+            shuffle(shuffledData);
+            changeLanguage('gu'); // Default language
+        };
+
+    </script>
+</body>
+</html>

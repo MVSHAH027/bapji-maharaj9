@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>પૂજ્ય બાપજી મહારાજ - એક પ્રેરક જીવનગાથા</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;700&family=Noto+Sans+Devanagari:wght@400;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Custom styles for the page */
+        body {
+            font-family: 'Roboto', 'Noto Sans Gujarati', 'Noto Sans Devanagari', sans-serif;
+            background-color: #FFFDE7; /* Light cream background */
+        }
+        .lang-btn {
+            transition: all 0.3s ease-in-out;
+            border: 2px solid #FFA000; /* Amber border */
+        }
+        .lang-btn.active {
+            background-color: #FF6F00; /* Deep Orange */
+            color: white;
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        .card {
+            background-color: #FFFFFF;
+            border-radius: 12px;
+            border: 1px solid #FFECB3;
+            border-left: 6px solid #FF8F00; /* Orange accent line */
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        .card-title {
+            color: #D84315; /* Deep Orange text */
+        }
+        .card-link {
+            background-color: #FFA000; /* Amber */
+            color: white;
+            font-weight: bold;
+            padding: 10px 20px;
+            border-radius: 8px;
+            display: inline-block;
+            text-align: center;
+            transition: background-color 0.3s ease;
+        }
+        .card-link:hover {
+            background-color: #FF8F00; /* Darker Amber */
+        }
+        .main-title {
+            color: #AF601A;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+        .footer {
+            background: linear-gradient(to right, #FFB74D, #FF9800);
+            color: #4E342E;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Main Container -->
+    <div class="container mx-auto p-4 md:p-6 max-w-3xl">
+
+        <!-- Header Section -->
+        <header class="text-center mb-6">
+            <div id="header-gu">
+                <h1 class="text-3xl md:text-4xl font-bold main-title">।। સંઘસ્થવિર, નિષ્કામયોગી, વચનસિદ્ધ ।।</h1>
+                <h2 class="text-2xl md:text-3xl font-semibold text-amber-700 mt-1">આચાર્યદેવ શ્રીમદ્ વિજય સિદ્ધિસૂરીશ્વરજી મહારાજા</h2>
+                <p class="text-xl text-orange-600 font-bold mt-2">(પૂજ્ય બાપજી દાદા)</p>
+            </div>
+            <div id="header-hi" class="hidden">
+                <h1 class="text-3xl md:text-4xl font-bold main-title">।। संघस्थविर, निष्कामयोगी, वचनसिद्ध ।।</h1>
+                <h2 class="text-2xl md:text-3xl font-semibold text-amber-700 mt-1">आचार्यदेव श्रीमद् विजय सिद्धिसूरीश्वरजी महाराजा</h2>
+                <p class="text-xl text-orange-600 font-bold mt-2">(पूज्य बापजी दादा)</p>
+            </div>
+            <div id="header-en" class="hidden">
+                <h1 class="text-3xl md:text-4xl font-bold main-title">Sanghasthavir, Nishkamyogi, Vachansiddh</h1>
+                <h2 class="text-2xl md:text-3xl font-semibold text-amber-700 mt-1">Acharyadev Shrimad Vijay Siddhisurishwarji Maharaj</h2>
+                <p class="text-xl text-orange-600 font-bold mt-2">(Pujya Bapji Dada)</p>
+            </div>
+        </header>
+
+        <!-- Language Switcher -->
+        <div class="bg-amber-100 p-3 sticky top-0 z-10 shadow-md rounded-xl mb-8">
+            <div class="flex justify-center items-center space-x-2 sm:space-x-4">
+                <button id="btn-gu" onclick="switchLanguage('gu')" class="lang-btn px-4 py-2 sm:px-6 sm:py-2 text-sm sm:text-base font-bold rounded-full bg-white text-amber-800">ગુજરાતી</button>
+                <button id="btn-hi" onclick="switchLanguage('hi')" class="lang-btn px-4 py-2 sm:px-6 sm:py-2 text-sm sm:text-base font-bold rounded-full bg-white text-amber-800">हिन्दी</button>
+                <button id="btn-en" onclick="switchLanguage('en')" class="lang-btn px-4 py-2 sm:px-6 sm:py-2 text-sm sm:text-base font-bold rounded-full bg-white text-amber-800">English</button>
+            </div>
+        </div>
+
+        <!-- Content Area -->
+        <main id="content-area" class="space-y-6">
+            <!-- Gujarati Content -->
+            <div id="content-gu" class="language-content space-y-6">
+                <!-- Card 1: Life Story (HTML) -->
+                <div class="card p-5">
+                    <h3 class="text-2xl font-bold card-title mb-2">એક પ્રેરક જીવનગાથા</h3>
+                    <p class="text-gray-700 mb-4">પૂજ્ય બાપજી મહારાજના જન્મથી લઈને મહાનિર્વાણ સુધીની સંપૂર્ણ જીવનયાત્રા, જે બાળકો અને યુવાનો માટે પ્રેરણારૂપ છે.</p>
+                    <a href="kid-story9.html" target="_blank" class="card-link">વાર્તા વાંચો</a>
+                </div>
+                <!-- Card 2: Gujarati Audio Story -->
+                <div class="card p-5">
+                    <h3 class="text-2xl font-bold card-title mb-2">ગુજરાતી ઓડિયો વાર્તા (પોડકાસ્ટ)</h3>
+                    <p class="text-gray-700 mb-4">પૂજ્ય બાપજી મહારાજના નિશ્ચય, તપસ્યા અને કરુણાની અનોખી જીવન ગાથા સાંભળો.</p>
+                    <a href="https://youtu.be/Y0bq08ng_WA" target="_blank" class="card-link">ઓડિયો સાંભળો</a>
+                </div>
+                <!-- Card 3: English Video Story -->
+                <div class="card p-5">
+                    <h3 class="text-2xl font-bold card-title mb-2">English Video Story</h3>
+                    <p class="text-gray-700 mb-4">Pujya Bapji Maharaj's unique life story of determination, penance and compassion.</p>
+                    <a href="https://youtu.be/UigZ8wqBPVI" target="_blank" class="card-link">Watch Video</a>
+                </div>
+                <!-- Card 4: Bhakti Geet -->
+                <div class="card p-5">
+                    <h3 class="text-2xl font-bold card-title mb-2">ભક્તિ ગીત</h3>
+                    <p class="text-gray-700 mb-4">સુંદર સંગીત સાથે ગુરુદેવને વંદન કરતું મધુર ભક્તિ ગીત: ।। વંદન હો ગુરુદેવ બાપજી મહારાજ ।।</p>
+                    <a href="https://youtu.be/NlZXbJoSMCY" target="_blank" class="card-link">ગીત સાંભળો</a>
+                </div>
+                <!-- Card 5: Quiz -->
+                <div class="card p-5">
+                    <h3 class="text-2xl font-bold card-title mb-2">ક્વિઝ ટ્યુટોરીયલ</h3>
+                    <p class="text-gray-700 mb-4">પરમ પૂજ્ય બાપજી મહારાજના જીવન પર આધારિત આ રસપ્રદ ક્વિઝ રમીને તમારા જ્ઞાનને ચકાસો.</p>
+                    <a href="quiz-kid.html" target="_blank" class="card-link">ક્વિઝ રમો</a>
+                </div>
+            </div>
+
+            <!-- Hindi Content -->
+            <div id="content-hi" class="language-content space-y-6 hidden">
+                <!-- Card 1: Life Story (HTML) -->
+                <div class="card p-5">
+                    <h3 class="text-2xl font-bold card-title mb-2">एक प्रेरक जीवनगाथा</h3>
+                    <p class="text-gray-700 mb-4">पूज्य बापजी महाराज के जन्म से लेकर महानिर्वाण तक की संपूर्ण जीवन यात्रा, जो बच्चों और युवाओं के लिए प्रेरणादायक है।</p>
+                    <a href="kid-story9.html" target="_blank" class="card-link">कहानी पढ़ें</a>
+                </div>
+                <!-- Card 2: Gujarati Audio Story -->
+                <div class="card p-5">
+                    <h3 class="text-2xl font-bold card-title mb-2">गुजराती ऑडियो कहानी (पॉडकास्ट)</h3>
+                    <p class="text-gray-700 mb-4">पूज्य बापजी महाराज के निश्चय, तपस्या और करुणा की अनूठी जीवन गाथा सुनें।</p>
+                    <a href="https://youtu.be/Y0bq08ng_WA" target="_blank" class="card-link">ऑडियो सुनें</a>
+                </div>
+                <!-- Card 3: English Video Story -->
+                <div class="card p-5">
+                    <h3 class="text-2xl font-bold card-title mb-2">अंग्रेजी वीडियो कहानी</h3>
+                    <p class="text-gray-700 mb-4">पूज्य बापजी महाराज के दृढ़ संकल्प, तपस्या और करुणा की अनूठी जीवन कहानी।</p>
+                    <a href="https://youtu.be/UigZ8wqBPVI" target="_blank" class="card-link">वीडियो देखें</a>
+                </div>
+                <!-- Card 4: Bhakti Geet -->
+                <div class="card p-5">
+                    <h3 class="text-2xl font-bold card-title mb-2">भक्ति गीत</h3>
+                    <p class="text-gray-700 mb-4">सुंदर संगीत के साथ गुरुदेव को वंदन करता मधुर भक्ति गीत: ।। वंदन हो गुरुदेव बापजी महाराज ।।</p>
+                    <a href="https://youtu.be/NlZXbJoSMCY" target="_blank" class="card-link">गीत सुनें</a>
+                </div>
+                <!-- Card 5: Quiz -->
+                <div class="card p-5">
+                    <h3 class="text-2xl font-bold card-title mb-2">क्विज़ ट्यूटोरियल</h3>
+                    <p class="text-gray-700 mb-4">परम पूज्य बापजी महाराज के जीवन पर आधारित इस दिलचस्प क्विज़ को खेलकर अपने ज्ञान का परीक्षण करें।</p>
+                    <a href="quiz-kid.html" target="_blank" class="card-link">क्विज़ खेलें</a>
+                </div>
+            </div>
+
+            <!-- English Content -->
+            <div id="content-en" class="language-content space-y-6 hidden">
+                <!-- Card 1: Life Story (HTML) -->
+                <div class="card p-5">
+                    <h3 class="text-2xl font-bold card-title mb-2">An Inspiring Life Story</h3>
+                    <p class="text-gray-700 mb-4">The complete life journey of Pujya Bapji Maharaj from his birth to Mahanirvan, which is an inspiration for children and youth.</p>
+                    <a href="kid-story9.html" target="_blank" class="card-link">Read the Story</a>
+                </div>
+                <!-- Card 2: Gujarati Audio Story -->
+                <div class="card p-5">
+                    <h3 class="text-2xl font-bold card-title mb-2">Gujarati Audio Story (Podcast)</h3>
+                    <p class="text-gray-700 mb-4">Listen to the unique life story of Pujya Bapji Maharaj's determination, penance, and compassion.</p>
+                    <a href="https://youtu.be/Y0bq08ng_WA" target="_blank" class="card-link">Listen to Audio</a>
+                </div>
+                <!-- Card 3: English Video Story -->
+                <div class="card p-5">
+                    <h3 class="text-2xl font-bold card-title mb-2">English Video Story</h3>
+                    <p class="text-gray-700 mb-4">Pujya Bapji Maharaj's unique life story of determination, penance and compassion.</p>
+                    <a href="https://youtu.be/UigZ8wqBPVI" target="_blank" class="card-link">Watch Video</a>
+                </div>
+                <!-- Card 4: Bhakti Geet -->
+                <div class="card p-5">
+                    <h3 class="text-2xl font-bold card-title mb-2">Devotional Song</h3>
+                    <p class="text-gray-700 mb-4">A sweet devotional song with beautiful music paying homage to Gurudev: ।। Vandan Ho Gurudev Bapji Maharaj ।।</p>
+                    <a href="https://youtu.be/NlZXbJoSMCY" target="_blank" class="card-link">Listen to Song</a>
+                </div>
+                <!-- Card 5: Quiz -->
+                <div class="card p-5">
+                    <h3 class="text-2xl font-bold card-title mb-2">Quiz Tutorial</h3>
+                    <p class="text-gray-700 mb-4">Test your knowledge by playing this interesting quiz based on the life of Param Pujya Bapji Maharaj.</p>
+                    <a href="quiz-kid.html" target="_blank" class="card-link">Play Quiz</a>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="text-center p-6 mt-8 rounded-xl footer">
+            <p class="font-bold text-lg">મનીષ વી. શાહ</p>
+            <p class="font-semibold">વોટ્સએપ: 94299 26447</p>
+            <p class="font-medium">(વડોદરા)</p>
+        </footer>
+    </div>
+
+    <script>
+        // JavaScript to handle language switching
+        function switchLanguage(lang) {
+            // Define all languages and their corresponding elements
+            const languages = ['gu', 'hi', 'en'];
+            
+            // Loop through all languages to hide content and headers
+            languages.forEach(l => {
+                document.getElementById('content-' + l).classList.add('hidden');
+                document.getElementById('header-' + l).classList.add('hidden');
+                document.getElementById('btn-' + l).classList.remove('active');
+            });
+
+            // Show selected language content and header
+            document.getElementById('content-' + lang).classList.remove('hidden');
+            document.getElementById('header-' + lang).classList.remove('hidden');
+            
+            // Activate the selected button
+            document.getElementById('btn-' + lang).classList.add('active');
+            
+            // Set the lang attribute on the html tag for accessibility
+            document.documentElement.lang = lang;
+        }
+
+        // Set default language to Gujarati on page load
+        window.onload = function() {
+            switchLanguage('gu');
+        };
+    </script>
+
+</body>
+</html>
